@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sukreet Das | Data Science & AI</title>
+<meta name="description" content="Portfolio of Sukreet Das, M.Sc. Data Science & AI student working on agentic AI, machine learning and computer vision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f5f7; --surface:#ffffff; --ink:#142030; --muted:#546273;
+  --line:#d5dde4; --signal:#0b6e8f; --signal-dark:#08506a; --amber:#d99a1e;
+  --display:'Bricolage Grotesque','Segoe UI',Arial,sans-serif;
+  --body:'Manrope','Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0e1721; --surface:#152230; --ink:#e8eef3; --muted:#9aabba; --line:#27394a; --signal:#4fb6d6; --signal-dark:#7cc9e2; --amber:#f0b94a;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px}
+a{color:var(--signal-dark);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+nav ul a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
+nav ul a:hover{color:var(--signal)}
+
+/* hero */
+.hero{padding:88px 0 56px;position:relative;overflow:hidden}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;letter-spacing:-.03em;max-width:12ch}
+.hero .role{font-family:var(--display);font-weight:500;font-size:clamp(1.15rem,2.4vw,1.5rem);color:var(--signal);margin-top:18px}
+.hero p.lead{max-width:60ch;color:var(--muted);margin-top:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:11px 22px;border-radius:6px;font-weight:700;text-decoration:none;font-size:.97rem;border:2px solid var(--signal)}
+.btn.primary{background:var(--signal);color:#fff}
+.btn.primary:hover{background:var(--signal-dark);border-color:var(--signal-dark)}
+.btn.ghost{color:var(--signal-dark)}
+.btn.ghost:hover{background:var(--signal);color:#fff}
+.wave{display:block;width:100%;height:90px;margin-top:48px}
+.wave path{fill:none;stroke:var(--signal);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1800;stroke-dashoffset:1800;animation:draw 3s ease-out forwards}
+.wave .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:none;animation:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.wave path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3.5vw,2.2rem);letter-spacing:-.02em;margin-bottom:28px}
+.about{display:grid;grid-template-columns:2fr 1fr;gap:48px}
+.facts{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--amber);padding:20px 22px;border-radius:4px;align-self:start}
+.facts dt{font-weight:700;font-size:.92rem;color:var(--muted)}
+.facts dd{margin-bottom:12px}
+.facts dd:last-child{margin-bottom:0}
+
+/* education timeline (a real sequence) */
+.timeline{list-style:none;border-left:2px solid var(--line);margin-left:6px}
+.timeline li{position:relative;padding:0 0 30px 28px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-8px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--signal)}
+.timeline .yr{color:var(--muted);font-weight:600;font-size:.92rem}
+.timeline h3{font-family:var(--display);font-size:1.25rem;margin:2px 0}
+.timeline .cgpa{display:inline-block;margin-top:6px;font-weight:700;color:var(--signal-dark)}
+
+/* skills */
+.skills{display:grid;gap:0;border-top:1px solid var(--line)}
+.skill-row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.skill-row h3{font-family:var(--display);font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--surface);border:1px solid var(--line);padding:3px 12px;border-radius:999px;font-size:.88rem;font-weight:500}
+
+/* projects: first one featured, rest as rows */
+.project{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:28px;margin-bottom:20px}
+.project.featured{border-top:4px solid var(--signal)}
+.project h3{font-family:var(--display);font-size:1.4rem;line-height:1.25}
+.project .kind{color:var(--muted);font-size:.9rem;font-weight:600;margin:2px 0 12px}
+.project ul{margin:0 0 16px 20px;color:var(--ink)}
+.project li{margin-bottom:6px}
+.project .tech{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.project .tech span{font-size:.85rem;font-weight:600;color:var(--signal-dark);background:color-mix(in srgb,var(--signal) 12%,transparent);padding:2px 10px;border-radius:4px}
+.gh{font-weight:700;text-decoration:none;border-bottom:2px solid var(--amber);padding-bottom:1px}
+.gh:hover{color:var(--signal)}
+
+/* certifications */
+.certs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.certs li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.certs b{display:block;font-family:var(--display);font-size:1.02rem}
+.certs span{color:var(--muted);font-size:.95rem}
+
+/* contact */
+.contact p{max-width:55ch;color:var(--muted);margin-bottom:22px}
+.contact-list{list-style:none;display:grid;gap:8px}
+.contact-list b{display:inline-block;min-width:90px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.9rem}
+
+@media (max-width:760px){
+  nav ul{gap:14px}
+  .about,.skill-row,.certs{grid-template-columns:1fr}
+  .about{gap:28px}
+  .skill-row{gap:10px}
+  .hero{padding-top:56px}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top">Sukreet Das</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Sukreet Das</h1>
+    <p class="role">M.Sc. Data Science &amp; AI student</p>
+    <p class="lead">I build practical AI applications, from multi-agent LLM workflows to computer vision and audio classification systems, with an engineering background in electrical engineering.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View projects</a>
+      <!-- CHANGE: GitHub profile link -->
+      <a class="btn ghost" href="https://github.com/sukreetdas" target="_blank" rel="noopener">GitHub profile</a>
+    </div>
+    <svg class="wave" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+      <path class="grid" d="M0 45H1000"/>
+      <path d="M0 45 C40 5,80 5,120 45 S200 85,240 45 S320 5,360 45 S440 85,480 45 L500 45 L512 20 L524 70 L536 30 L548 60 L560 45 L580 45 C620 15,660 15,700 45 S780 75,820 45 S900 15,940 45 L1000 45"/>
+    </svg>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About</h2>
+    <div class="about">
+      <div>
+        <p>I am an M.Sc. Data Science &amp; AI student with a B.E. in Electrical Engineering. My academic and personal projects cover Agentic AI, Machine Learning, Computer Vision and Deep Learning.</p>
+        <p style="margin-top:14px">I develop AI applications using LangGraph, LangChain, YOLOv5, PyTorch, OpenCV and Streamlit, and I like turning models into tools that people can actually use.</p>
+      </div>
+      <dl class="facts">
+        <dt>Currently</dt><dd>M.Sc., Data Science &amp; AI, RKMRC Narendrapur</dd>
+        <dt>Focus</dt><dd>Agentic AI, Computer Vision, Deep Learning</dd>
+        <dt>Location</dt><dd>West Bengal, India</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2>Education</h2>
+    <ol class="timeline">
+      <li>
+        <div class="yr">2025 – 2027</div>
+        <h3>M.Sc., Data Science &amp; AI</h3>
+        <div>RKMRC, University of Calcutta, Narendrapur</div>
+        <span class="cgpa">CGPA 7.1 / 10</span>
+      </li>
+      <li>
+        <div class="yr">2020 – 2023</div>
+        <h3>B.E., Electrical Engineering</h3>
+        <div>University Institute of Technology, BU, Burdwan</div>
+        <span class="cgpa">CGPA 8.19 / 10</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Technical skills</h2>
+    <div class="skills">
+      <div class="skill-row"><h3>Agentic AI &amp; LLMs</h3><div class="chips"><span>LLMs</span><span>LangChain</span><span>LangGraph</span><span>RAG</span><span>MCP</span><span>Prompt Engineering</span><span>Guardrails</span><span>Hallucination Handling</span><span>Token Budgeting</span></div></div>
+      <div class="skill-row"><h3>Machine Learning</h3><div class="chips"><span>Supervised &amp; Unsupervised Learning</span><span>Regression</span><span>Classification</span><span>Clustering</span><span>KNN</span><span>EDA</span><span>Confusion Matrix</span><span>Cross-Validation</span></div></div>
+      <div class="skill-row"><h3>Deep Learning</h3><div class="chips"><span>CNN</span><span>LSTM</span><span>YOLOv5</span><span>Model Inference</span><span>Model Evaluation</span></div></div>
+      <div class="skill-row"><h3>Computer Vision</h3><div class="chips"><span>OpenCV</span><span>Image Preprocessing</span><span>Image Classification</span><span>Object Detection</span><span>Image Segmentation</span></div></div>
+      <div class="skill-row"><h3>Frameworks &amp; tools</h3><div class="chips"><span>Streamlit</span><span>PyTorch</span><span>Librosa</span><span>Hugging Face</span><span>Groq</span><span>AviationStack</span><span>Tavily</span><span>OpenWeather</span></div></div>
+      <div class="skill-row"><h3>Audio processing</h3><div class="chips"><span>MFCC Feature Extraction</span><span>Audio Preprocessing</span><span>Heart Sound Classification</span></div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS
+       To change a GitHub link, edit the href of the "View on GitHub" link inside each project. -->
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="project featured">
+      <h3>TripMate AI: Multi-Agent Travel Planner</h3>
+      <div class="kind">Personal project, Agentic AI</div>
+      <ul>
+        <li>Agentic AI travel planning system using LangGraph, LangChain and Groq LLM that turns natural-language trip requests into personalized travel plans.</li>
+        <li>Multi-agent workflow with Flight, Hotel, Weather, Itinerary and Final Response agents, integrating AviationStack, Tavily and OpenWeather APIs via Model Context Protocol (MCP).</li>
+        <li>Interactive Streamlit chatbot dashboard that keeps conversation threads and generates flights, hotels, weather, day-wise itineraries and budgets.</li>
+      </ul>
+      <div class="tech"><span>LangGraph</span><span>LangChain</span><span>Groq</span><span>MCP</span><span>Streamlit</span></div>
+      <!-- CHANGE: TripMate AI GitHub link -->
+      <a class="gh" href="https://github.com/sukreetdas/A-MultiAgent-Travel-Planner" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="project">
+      <h3>AI News Agentic System</h3>
+      <div class="kind">Personal project, Agentic AI</div>
+      <ul>
+        <li>Agentic AI application using LangGraph, LangChain and Groq LLM that retrieves and summarizes AI news from India and worldwide.</li>
+        <li>Multi-node LangGraph workflow for news fetching, LLM-based summarization and automated Markdown report generation with source URLs via Tavily Search API.</li>
+        <li>Streamlit dashboard with daily, weekly, monthly and yearly summaries, and automatic report storage in Markdown files.</li>
+      </ul>
+      <div class="tech"><span>LangGraph</span><span>LangChain</span><span>Groq</span><span>Tavily</span><span>Streamlit</span></div>
+      <!-- CHANGE: AI News Agentic System GitHub link -->
+      <a class="gh" href="https://github.com/sukreetdas/AI_News_Summarizer" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="project">
+      <h3>Sign Language Detection System</h3>
+      <div class="kind">Personal project, Computer Vision</div>
+      <ul>
+        <li>Real-time sign language detection with a custom-trained YOLOv5 model that recognizes gestures from uploaded images and webcam captures.</li>
+        <li>End-to-end object detection pipeline using OpenCV and PyTorch covering preprocessing, gesture detection, class identification and confidence scores.</li>
+      </ul>
+      <div class="tech"><span>YOLOv5</span><span>PyTorch</span><span>OpenCV</span></div>
+      <!-- CHANGE: Sign Language Detection GitHub link -->
+      <a class="gh" href="https://github.com/sukreetdas/Sign_Language_Detection" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="project">
+      <h3>Heart Murmur Detection</h3>
+      <div class="kind">Personal project, Deep Learning and audio</div>
+      <ul>
+        <li>Audio-based heart murmur detection app that uses a pre-trained LSTM model to classify heart sounds from uploaded WAV and MP3 recordings.</li>
+        <li>Librosa preprocessing pipeline extracting 52 MFCC features at a 22,050 Hz sampling rate, for inference on a Hugging Face-hosted model.</li>
+        <li>Streamlit app that visualizes audio waveforms and shows model predictions with confidence scores.</li>
+      </ul>
+      <div class="tech"><span>LSTM</span><span>Librosa</span><span>Hugging Face</span><span>Streamlit</span></div>
+      <!-- CHANGE: Heart Murmur Detection GitHub link -->
+      <a class="gh" href="https://github.com/sukreetdas/heart-murmur-project" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="project">
+      <h3>Thunderstorm Forecasting System using Machine Learning</h3>
+      <div class="kind">Personal project, Machine Learning</div>
+      <ul>
+        <li>End-to-end thunderstorm prediction system built by collecting, cleaning, merging and preprocessing atmospheric indices and surface weather datasets.</li>
+        <li>Engineered eight meteorological features and evaluated KNN, Random Forest, Decision Tree, SVM and Logistic Regression with SMOTE and hyperparameter tuning.</li>
+        <li>Streamlit frontend that accepts atmospheric inputs and displays thunderstorm predictions with probability scores.</li>
+      </ul>
+      <div class="tech"><span>Scikit-learn models</span><span>SMOTE</span><span>Feature Engineering</span><span>Streamlit</span></div>
+      <!-- CHANGE: Thunderstorm Forecasting GitHub link -->
+      <a class="gh" href="https://github.com/sukreetdas/Thunderstrom_Forecasting" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <h2>Courses &amp; certifications</h2>
+    <ul class="certs">
+      <li><b>Industrial Training in Internet of Things</b><span>CSIR-CMERI, 3 weeks</span></li>
+      <li><b>Data Analytics &amp; Business Intelligence Lab</b><span>IBM SkillsBuild / CSRBOX</span></li>
+      <li><b>Virtual Program in Artificial Intelligence</b><span>DecodeLabs</span></li>
+      <li><b>Real-World AI Agents and Multi-Agent Workflows with LangGraph and LangChain</b><span>Udemy</span></li>
+      <li><b>Theory, Practice and Mathematics Behind Data Science and Machine Learning</b><span>Udemy</span></li>
+      <li><b>Mathematical Foundation: Linear Algebra, Statistics, Probability and Differential Calculus</b><span>Udemy</span></li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>I am open to internships and projects in AI and data science. Email is the best way to reach me.</p>
+    <ul class="contact-list">
+      <li><b>Email</b><a href="mailto:sukreetasn2018@gmail.com">sukreetasn2018@gmail.com</a></li>
+      <li><b>Phone</b><a href="tel:+919563106683">9563106683</a></li>
+      <!-- CHANGE: GitHub and LinkedIn links -->
+      <li><b>GitHub</b><a href="https://github.com/sukreetdas" target="_blank" rel="noopener">github.com/sukreetdas</a></li>
+      <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/" target="_blank" rel="noopener">Sukreet Das</a></li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Sukreet Das</div>
+</footer>
+
+</body>
+</html>
